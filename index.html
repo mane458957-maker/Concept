@@ -7,28 +7,19 @@
 <link rel="icon" type="image/png" href="favicon.png" />
 <link rel="apple-touch-icon" href="favicon.png" />
 <meta name="description" content="PS5: total immersion, ultra-fast SSD, haptic controller. A fictional console built as a design exercise." />
-
 <!-- Snapchat Pixel -->
 <script>
 (function(e,t,n){
   if(e.snaptr)return;
-  var a=e.snaptr=function(){
-    a.handleRequest?a.handleRequest.apply(a,arguments):a.queue.push(arguments)
-  };
+  var a=e.snaptr=function(){a.handleRequest?a.handleRequest.apply(a,arguments):a.queue.push(arguments)};
   a.queue=[];
-  var s='script';
-  var r=t.createElement(s);
-  r.async=!0;
-  r.src=n;
-  var u=t.getElementsByTagName(s)[0];
-  u.parentNode.insertBefore(r,u);
+  var r=t.createElement('script');r.async=!0;r.src=n;
+  var u=t.getElementsByTagName('script')[0];u.parentNode.insertBefore(r,u);
 })(window,document,'https://sc-static.net/scevent.min.js');
-
 snaptr('init','d0a367f7-6bed-4c42-abb7-4f478f8aa610');
 snaptr('track','PAGE_VIEW');
 </script>
 <!-- End Snapchat Pixel -->
-
   <style>
   :root{
     --bg:#06070d;--bg-2:#0c0e18;--panel:#11131f;--ink:#f2f4ff;--muted:#9aa0bd;
@@ -45,366 +36,97 @@ snaptr('track','PAGE_VIEW');
   a{color:inherit;text-decoration:none}
   img{max-width:100%;display:block}
   .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 18px}
-
-  /* image/logo slots */
-  .logo-img{display:none;height:30px;width:auto}
-  .logo-img.on{display:block}
-  .logo-img.on ~ .mark,.logo-img.on ~ .logo-txt{display:none}
-  .imgslot{position:relative;overflow:hidden}
-  .imgslot>img{display:none;width:100%;height:100%;object-fit:cover}
-  .imgslot>img.on{display:block}
-  .imgslot>img.on ~ .ph{display:none}
-  .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:14px;line-height:1.6}
-  .ph b{color:var(--accent);letter-spacing:.03em}
-
-  /* announcement bar (RED) */
-  .bf-bar{background:var(--grad);color:#fff;text-align:center;padding:10px 16px;font-size:12.5px;letter-spacing:.06em;font-weight:700}
-  .bf-bar b{font-weight:800}
-  /* Availability announcement */
+  .logo-img{display:none;height:30px;width:auto}.logo-img.on{display:block}.logo-img.on ~ .mark,.logo-img.on ~ .logo-txt{display:none}
+  .imgslot{position:relative;overflow:hidden}.imgslot>img{display:none;width:100%;height:100%;object-fit:cover}.imgslot>img.on{display:block}.imgslot>img.on ~ .ph{display:none}
+  .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:14px;line-height:1.6}.ph b{color:var(--accent);letter-spacing:.03em}
+  .bf-bar{background:var(--grad);color:#fff;text-align:center;padding:10px 16px;font-size:12.5px;letter-spacing:.06em;font-weight:700}.bf-bar b{font-weight:800}
   .available-bar{background:linear-gradient(90deg,#6a2ff5,#9b4dff 52%,#ff8a35);color:#fff;text-align:center;padding:12px 16px;font-size:13px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;text-shadow:0 1px 4px rgba(0,0,0,.22)}
   @media(min-width:760px){.available-bar{padding:14px 18px;font-size:14px;letter-spacing:.12em}}
-
-  /* NAV */
   header.nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid rgba(0,0,0,.08)}
   .nav-inner{display:flex;align-items:center;justify-content:space-between;height:58px}
-  .logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.16em;font-size:17px}
-  .nav .logo{color:#0a0b14}
-  .logo .mark{width:28px;height:28px;border-radius:8px;background:conic-gradient(from 210deg,var(--accent),var(--accent-2),var(--accent));position:relative}
-  .logo .mark::after{content:"";position:absolute;inset:6px;border-radius:4px;background:#fff}
-  nav.menu{display:none}
-  .nav .menu a{color:#2a2f3a}
-  .nav .menu a:hover{color:#000}
-  .nav-cta{padding:9px 16px;border-radius:999px;font-size:13px;font-weight:800;background:var(--grad);color:#fff;border:0;cursor:pointer}
-
-  /* HERO with background video */
+  .logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.16em;font-size:17px}.nav .logo{color:#0a0b14}
+  .logo .mark{width:28px;height:28px;border-radius:8px;background:conic-gradient(from 210deg,var(--accent),var(--accent-2),var(--accent));position:relative}.logo .mark::after{content:"";position:absolute;inset:6px;border-radius:4px;background:#fff}
+  nav.menu{display:none}.nav .menu a{color:#2a2f3a}.nav .menu a:hover{color:#000}.nav-cta{padding:9px 16px;border-radius:999px;font-size:13px;font-weight:800;background:var(--grad);color:#fff;border:0;cursor:pointer}
   .hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden;background:#000}
-  .hero-video{position:absolute;inset:0;z-index:0}
-  .hero-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:0;transition:opacity .6s}
-  .hero.has-video .hero-video video{opacity:1}
-  /* fallback animé tant qu'il n'y a pas de vidéo */
+  .hero-video{position:absolute;inset:0;z-index:0}.hero-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:0;transition:opacity .6s}.hero.has-video .hero-video video{opacity:1}
   .hero-fallback{position:absolute;inset:0;background:radial-gradient(900px 600px at 60% 25%,rgba(106,92,255,.28),transparent 60%),radial-gradient(700px 500px at 25% 70%,rgba(34,224,255,.2),transparent 60%),#06070d}
   .hero.has-video .hero-fallback,.hero.has-video .hero-vph{display:none}
-  .hero-vph{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:2;color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.4);border:1px dashed rgba(255,255,255,.25);padding:8px 14px;border-radius:999px;white-space:nowrap}
-  .hero-vph b{color:var(--accent)}
-  /* dégradé bas pour lisibilité du texte */
+  .hero-vph{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:2;color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.4);border:1px dashed rgba(255,255,255,.25);padding:8px 14px;border-radius:999px;white-space:nowrap}.hero-vph b{color:var(--accent)}
   .hero-grad{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(6,7,13,.96) 2%,rgba(6,7,13,.75) 22%,rgba(6,7,13,.15) 48%,transparent 70%)}
   .hero-content{position:relative;z-index:3;width:100%;padding-bottom:44px;padding-top:40vh}
   .badge-red{display:inline-flex;align-items:center;gap:7px;background:var(--grad);color:#fff;font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:7px 13px;border-radius:999px;margin-bottom:16px}
-  h1.hero-title{font-size:clamp(40px,12vw,64px);line-height:.98;font-weight:900;letter-spacing:-.02em}
-  h1.hero-title span{color:var(--accent)}
+  h1.hero-title{font-size:clamp(40px,12vw,64px);line-height:.98;font-weight:900;letter-spacing:-.02em}h1.hero-title span{color:var(--accent)}
   .hero p.lead{color:#d7dbf0;font-size:16px;margin:16px 0 24px;max-width:460px}
-  .btn{display:inline-block;padding:15px 26px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer;border:0;text-align:center}
-  .btn-red{position:relative;overflow:hidden;background:var(--grad);color:#fff;box-shadow:var(--glow-v)}
-  .btn-red:active{filter:brightness(.92)}
+  .btn{display:inline-block;padding:15px 26px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer;border:0;text-align:center}.btn-red{position:relative;overflow:hidden;background:var(--grad);color:#fff;box-shadow:var(--glow-v)}.btn-red:active{filter:brightness(.92)}
   .btn-red::after{content:"";position:absolute;top:0;left:-60%;width:38%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);pointer-events:none;animation:btnsheen 3.6s ease-in-out infinite}
   @keyframes btnsheen{0%{left:-60%}50%{left:135%}100%{left:135%}}
-  .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff}
-  .hero-cta{display:flex;flex-direction:column;gap:12px;max-width:340px}
-
-  /* MARQUEE */
-  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2);overflow:hidden;white-space:nowrap}
-  .marquee-track{display:inline-block;padding:13px 0;animation:scrollx 18s linear infinite}
-  .marquee-track span{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin:0 26px}
-  .marquee-track span b{color:var(--accent)}
-  @keyframes scrollx{to{transform:translateX(-50%)}}
-
-  /* SECTIONS */
-  section.block{padding:72px 0;position:relative}
-  .section-head{max-width:620px;margin-bottom:38px}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
-  .eyebrow::before{content:"";width:24px;height:1px;background:var(--accent)}
-  .section-head h2{font-size:clamp(27px,7vw,42px);font-weight:900;letter-spacing:-.02em;line-height:1.06}
-  .section-head p{color:var(--muted);margin-top:14px;font-size:16px}
-
-  .features{display:grid;grid-template-columns:1fr;gap:16px}
-  .feature{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;transition:transform .3s,border-color .3s;opacity:0;transform:translateY(24px)}
-  .feature.in{opacity:1;transform:none}
-  .feature .ic{width:46px;height:46px;border-radius:12px;background:linear-gradient(140deg,var(--accent),var(--accent-2));margin-bottom:18px;display:flex;align-items:center;justify-content:center}
-  .feature .ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .feature .ic img{display:none;width:26px;height:26px;object-fit:contain}
-  .feature .ic img.on{display:block}
-  .feature .ic img.on ~ svg{display:none}
-  .feature h3{font-size:19px;margin-bottom:9px}
-  .feature p{color:var(--muted);font-size:15px}
-
-  .showcase{display:grid;grid-template-columns:1fr;gap:24px;align-items:center}
-  .showcase-img{aspect-ratio:16/11;border-radius:var(--radius);background:linear-gradient(160deg,#171a2b,#0a0b14);border:1px solid var(--line)}
-  .showcase h2{font-size:clamp(25px,7vw,38px);font-weight:900;letter-spacing:-.02em;line-height:1.06;margin-bottom:14px}
-  .showcase p{color:var(--muted);font-size:15px;margin-bottom:14px}
-  .stat-row{display:flex;gap:28px;margin-top:22px;flex-wrap:wrap}
-  .stat b{font-size:28px;color:var(--accent);font-weight:900}
-  .stat span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
-
-  .games{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .game{aspect-ratio:3/4;border-radius:12px;background:linear-gradient(160deg,#1a1d2e,#0a0b14);border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .3s}
-  .game:hover{transform:translateY(-4px)}
+  .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff}.hero-cta{display:flex;flex-direction:column;gap:12px;max-width:340px}
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2);overflow:hidden;white-space:nowrap}.marquee-track{display:inline-block;padding:13px 0;animation:scrollx 18s linear infinite}
+  .marquee-track span{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin:0 26px}.marquee-track span b{color:var(--accent)}@keyframes scrollx{to{transform:translateX(-50%)}}
+  section.block{padding:72px 0;position:relative}.section-head{max-width:620px;margin-bottom:38px}.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}.eyebrow::before{content:"";width:24px;height:1px;background:var(--accent)}
+  .section-head h2{font-size:clamp(27px,7vw,42px);font-weight:900;letter-spacing:-.02em;line-height:1.06}.section-head p{color:var(--muted);margin-top:14px;font-size:16px}
+  .features{display:grid;grid-template-columns:1fr;gap:16px}.feature{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;transition:transform .3s,border-color .3s;opacity:0;transform:translateY(24px)}.feature.in{opacity:1;transform:none}
+  .feature .ic{width:46px;height:46px;border-radius:12px;background:linear-gradient(140deg,var(--accent),var(--accent-2));margin-bottom:18px;display:flex;align-items:center;justify-content:center}.feature .ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .feature .ic img{display:none;width:26px;height:26px;object-fit:contain}.feature .ic img.on{display:block}.feature .ic img.on ~ svg{display:none}.feature h3{font-size:19px;margin-bottom:9px}.feature p{color:var(--muted);font-size:15px}
+  .showcase{display:grid;grid-template-columns:1fr;gap:24px;align-items:center}.showcase-img{aspect-ratio:16/11;border-radius:var(--radius);background:linear-gradient(160deg,#171a2b,#0a0b14);border:1px solid var(--line)}
+  .showcase h2{font-size:clamp(25px,7vw,38px);font-weight:900;letter-spacing:-.02em;line-height:1.06;margin-bottom:14px}.showcase p{color:var(--muted);font-size:15px;margin-bottom:14px}
+  .stat-row{display:flex;gap:28px;margin-top:22px;flex-wrap:wrap}.stat b{font-size:28px;color:var(--accent);font-weight:900}.stat span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+  .games{display:grid;grid-template-columns:1fr 1fr;gap:14px}.game{aspect-ratio:3/4;border-radius:12px;background:linear-gradient(160deg,#1a1d2e,#0a0b14);border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .3s}.game:hover{transform:translateY(-4px)}
   .game::after{content:"";position:absolute;top:-60%;left:-75%;width:55%;height:220%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:rotate(8deg);pointer-events:none;animation:sheen 5s ease-in-out infinite}
-  .game:nth-child(2)::after{animation-delay:.7s}
-  .game:nth-child(3)::after{animation-delay:1.4s}
-  .game:nth-child(4)::after{animation-delay:2.1s}
-  @keyframes sheen{0%{left:-75%}55%{left:145%}100%{left:145%}}
-  .game .ph{font-size:10px}
-  .game .tag{position:absolute;top:10px;left:10px;z-index:2;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:var(--grad);padding:3px 8px;border-radius:999px}
-  .game .name{position:absolute;bottom:11px;left:11px;z-index:2;font-weight:700;font-size:13px;text-shadow:0 2px 8px #000}
-
-  .accessories{display:grid;grid-template-columns:1fr;gap:16px}
-  .acc{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-  .acc .acc-img{aspect-ratio:4/3}
-  .acc .acc-txt{padding:18px 20px}
-  .acc h3{font-size:17px;margin-bottom:6px}
-  .acc p{color:var(--muted);font-size:14px}
-
-  .buy{text-align:center;background:linear-gradient(180deg,var(--bg-2),var(--bg));border-top:1px solid var(--line)}
-  .buy h2{font-size:clamp(28px,8vw,46px);font-weight:900;letter-spacing:-.02em;margin-bottom:14px}
-  .buy p{color:var(--muted);max-width:440px;margin:0 auto 26px;font-size:16px}
-
-  footer{border-top:1px solid rgba(0,0,0,.1);background:#fff;color:#0a0b14;padding:14px 0 36px}
-  footer .logo{color:#0a0b14}
-  .facc{border-bottom:1px solid rgba(0,0,0,.1)}
-  .facc-h{width:100%;background:none;border:0;display:flex;justify-content:space-between;align-items:center;padding:17px 0;font-size:16px;font-weight:700;color:#0a0b14;cursor:pointer;text-align:left;font-family:inherit}
-  .facc-h.static{cursor:default}
-  .facc-h .pm{font-size:22px;line-height:1;color:#0a0b14;transition:transform .25s}
-  .facc-h.open .pm{transform:rotate(45deg)}
-  .facc-b{display:none;flex-direction:column;gap:12px;padding:2px 0 18px}
-  .facc-b.open{display:flex}
-  .facc-b a{color:#4a5160;font-size:14px}
-  .facc-b a:hover{color:#000}
-  .facc-b .nolink{color:#9aa0ad;font-size:14px}
-  .foot-social{margin-top:24px}
-  .fs-title{font-size:16px;font-weight:700;color:#0a0b14;margin-bottom:14px}
-  .social-row{display:flex;gap:12px}
-  .soc{width:40px;height:40px;border-radius:50%;background:#0a0b14;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;overflow:hidden}
-  .soc img{display:none;width:100%;height:100%;object-fit:cover}
-  .soc img.on{display:block}
-  .soc img.on + span{display:none}
-  .foot-brand{margin-top:28px}
-  .foot-brand .tagline{color:#4a5160;font-size:14px;margin-top:10px;max-width:260px}
-  .disclaimer{margin-top:24px;padding-top:20px;border-top:1px solid rgba(0,0,0,.1);color:#8a90a0;font-size:11.5px;line-height:1.6}
-  @media(min-width:760px){
-    .foot-acc{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;border-bottom:1px solid rgba(0,0,0,.1);padding-bottom:12px}
-    .facc{border-bottom:0}
-    .facc-h{cursor:default;padding:0 0 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-    .facc-h .pm{display:none}
-    .facc-b{display:flex!important;padding:0}
-  }
-
-  /* ---- tablette / desktop ---- */
-  @media(min-width:760px){
-    .wrap{padding:0 24px}
-    nav.menu{display:flex;gap:26px;font-size:14px;color:var(--muted)}
-    nav.menu a:hover{color:var(--ink)}
-    .nav-inner{height:64px}
-    .hero-content{padding-top:34vh;padding-bottom:60px}
-    .hero p.lead{font-size:18px}
-    .hero-cta{flex-direction:row}
-    section.block{padding:110px 0}
-    .features{grid-template-columns:repeat(3,1fr);gap:22px}
-    .showcase{grid-template-columns:1fr 1fr;gap:28px}
-    .games{grid-template-columns:repeat(4,1fr);gap:18px}
-    .accessories{grid-template-columns:repeat(3,1fr)}
-  }
-  /* Version 2 feature icons */
-  .feature .ic{width:72px;height:72px;min-width:72px;border-radius:19px;margin-bottom:18px;
-    display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(135deg,#00d4ff 0%,#2875ff 48%,#963cff 100%);
-    box-shadow:0 8px 25px rgba(0,115,255,.18),0 0 22px rgba(110,50,255,.12);overflow:hidden}
-  .feature .ic svg{width:42px;height:42px;display:block;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .feature .ic svg text{fill:#fff;stroke:none;font-weight:800}
-  .feature .ic img{display:none}
-</style>
-  <!-- Snap Pixel Code -->
-<script type='text/javascript'>
-(function(e,t,n){if(e.snaptr)return;var a=e.snaptr=function()
-{a.handleRequest?a.handleRequest.apply(a,arguments):a.queue.push(arguments)};
-a.queue=[];var s='script';r=t.createElement(s);r.async=!0;
-r.src=n;var u=t.getElementsByTagName(s)[0];
-u.parentNode.insertBefore(r,u);})(window,document,
-'https://sc-static.net/scevent.min.js');
-
-snaptr('init', 'd0a367ff-6bed-4e42-abb4-7f478f8aa610', {});
-
-snaptr('track', 'PAGE_VIEW');
-</script>
-<!-- End Snap Pixel Code -->
+  .game:nth-child(2)::after{animation-delay:.7s}.game:nth-child(3)::after{animation-delay:1.4s}.game:nth-child(4)::after{animation-delay:2.1s}@keyframes sheen{0%{left:-75%}55%{left:145%}100%{left:145%}}
+  .game .ph{font-size:10px}.game .tag{position:absolute;top:10px;left:10px;z-index:2;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:var(--grad);padding:3px 8px;border-radius:999px}.game .name{position:absolute;bottom:11px;left:11px;z-index:2;font-weight:700;font-size:13px;text-shadow:0 2px 8px #000}
+  .accessories{display:grid;grid-template-columns:1fr;gap:16px}.acc{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.acc .acc-img{aspect-ratio:4/3}.acc .acc-txt{padding:18px 20px}.acc h3{font-size:17px;margin-bottom:6px}.acc p{color:var(--muted);font-size:14px}
+  .buy{text-align:center;background:linear-gradient(180deg,var(--bg-2),var(--bg));border-top:1px solid var(--line)}.buy h2{font-size:clamp(28px,8vw,46px);font-weight:900;letter-spacing:-.02em;margin-bottom:14px}.buy p{color:var(--muted);max-width:440px;margin:0 auto 26px;font-size:16px}
+  footer{border-top:1px solid rgba(0,0,0,.1);background:#fff;color:#0a0b14;padding:14px 0 36px}footer .logo{color:#0a0b14}.facc{border-bottom:1px solid rgba(0,0,0,.1)}
+  .facc-h{width:100%;background:none;border:0;display:flex;justify-content:space-between;align-items:center;padding:17px 0;font-size:16px;font-weight:700;color:#0a0b14;cursor:pointer;text-align:left;font-family:inherit}.facc-h.static{cursor:default}.facc-h .pm{font-size:22px;line-height:1;color:#0a0b14;transition:transform .25s}.facc-h.open .pm{transform:rotate(45deg)}
+  .facc-b{display:none;flex-direction:column;gap:12px;padding:2px 0 18px}.facc-b.open{display:flex}.facc-b a{color:#4a5160;font-size:14px}.facc-b a:hover{color:#000}.facc-b .nolink{color:#9aa0ad;font-size:14px}
+  .foot-social{margin-top:24px}.fs-title{font-size:16px;font-weight:700;color:#0a0b14;margin-bottom:14px}.social-row{display:flex;gap:12px}.soc{width:40px;height:40px;border-radius:50%;background:#0a0b14;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;overflow:hidden}.soc img{display:none;width:100%;height:100%;object-fit:cover}.soc img.on{display:block}.soc img.on + span{display:none}
+  .foot-brand{margin-top:28px}.foot-brand .tagline{color:#4a5160;font-size:14px;margin-top:10px;max-width:260px}.disclaimer{margin-top:24px;padding-top:20px;border-top:1px solid rgba(0,0,0,.1);color:#8a90a0;font-size:11.5px;line-height:1.6}
+  @media(min-width:760px){.foot-acc{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;border-bottom:1px solid rgba(0,0,0,.1);padding-bottom:12px}.facc{border-bottom:0}.facc-h{cursor:default;padding:0 0 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.facc-h .pm{display:none}.facc-b{display:flex!important;padding:0}}
+  @media(min-width:760px){.wrap{padding:0 24px}nav.menu{display:flex;gap:26px;font-size:14px;color:var(--muted)}nav.menu a:hover{color:var(--ink)}.nav-inner{height:64px}.hero-content{padding-top:34vh;padding-bottom:60px}.hero p.lead{font-size:18px}.hero-cta{flex-direction:row}section.block{padding:110px 0}.features{grid-template-columns:repeat(3,1fr);gap:22px}.showcase{grid-template-columns:1fr 1fr;gap:28px}.games{grid-template-columns:repeat(4,1fr);gap:18px}.accessories{grid-template-columns:repeat(3,1fr)}}
+  .feature .ic{width:72px;height:72px;min-width:72px;border-radius:19px;margin-bottom:18px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#00d4ff 0%,#2875ff 48%,#963cff 100%);box-shadow:0 8px 25px rgba(0,115,255,.18),0 0 22px rgba(110,50,255,.12);overflow:hidden}
+  .feature .ic svg{width:42px;height:42px;display:block;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.feature .ic svg text{fill:#fff;stroke:none;font-weight:800}.feature .ic img{display:none}
+  </style>
 </head>
 <body>
-
 <div class="bf-bar">PRE BLACK FRIDAY — EXCLUSIVE OFFER</div>
 <div class="available-bar"><span>NOW AVAILABLE — ORDER TODAY</span></div>
-
-<header class="nav">
-  <div class="wrap nav-inner">
-    <a class="logo" href="index.html"><img class="logo-img" src="logo.png" alt="PS5" onload="this.classList.add('on')" onerror="this.remove()"><span class="mark"></span><span class="logo-txt">PS5</span></a>
-    <nav class="menu">
-      <a href="#tech">Technology</a>
-      <a href="#games">Games</a>
-      <a href="#accessories">Accessories</a>
-    </nav>
-    <a class="nav-cta" href="produit.html">Buy now</a>
-  </div>
-</header>
-
-<!-- HERO : vidéo en fond, texte en bas -->
-<section class="hero" id="top">
-  <div class="hero-video">
-    <video id="heroVid" autoplay muted loop playsinline preload="auto">
-      <source src="hero.mp4" type="video/mp4">
-    </video>
-  </div>
-  <div class="hero-fallback"></div>
-  <div class="hero-vph">Drop <b>hero.mp4</b> here — background video (your product)</div>
-  <div class="hero-grad"></div>
-  <div class="wrap hero-content">
-    <span class="badge-red" style="visibility:hidden">Black Friday — Exclusive Offer</span>
-    <h1 class="hero-title">Play<br>without <span>limits.</span></h1>
-    <p class="lead">The PS5 erases loading times, pushes graphics beyond reality, and makes every action vibrate in your hands.</p>
-    <div class="hero-cta">
-      <a class="btn btn-red" href="produit.html">Discover PS5</a>
-      <a class="btn btn-ghost" href="#tech">Explore the tech</a>
-    </div>
-  </div>
-</section>
-
-<!-- MARQUEE -->
-<div class="marquee">
-  <div class="marquee-track">
-    <span>SSD <b>ULTRA</b></span><span>RAY TRACING <b>4K</b></span><span>HAPTIC <b>PS5</b></span><span>120 <b>FPS</b></span><span>3D <b>AUDIO</b></span>
-    <span>SSD <b>ULTRA</b></span><span>RAY TRACING <b>4K</b></span><span>HAPTIC <b>PS5</b></span><span>120 <b>FPS</b></span><span>3D <b>AUDIO</b></span>
-  </div>
+<header class="nav"><div class="wrap nav-inner">
+<a class="logo" href="index.html"><img class="logo-img" src="logo.png" alt="PS5" onload="this.classList.add('on')" onerror="this.remove()"><span class="mark"></span><span class="logo-txt">PS5</span></a>
+<nav class="menu"><a href="#tech">Technology</a><a href="#games">Games</a><a href="#accessories">Accessories</a></nav>
+<a class="nav-cta" href="produit.html">Buy now</a>
+</div></header>
+<section class="hero" id="top"><div class="hero-video"><video id="heroVid" autoplay muted loop playsinline preload="auto"><source src="hero.mp4" type="video/mp4"></video></div><div class="hero-fallback"></div><div class="hero-vph">Drop <b>hero.mp4</b> here — background video (your product)</div><div class="hero-grad"></div>
+<div class="wrap hero-content"><span class="badge-red" style="visibility:hidden">Black Friday — Exclusive Offer</span><h1 class="hero-title">Play<br>without <span>limits.</span></h1><p class="lead">The PS5 erases loading times, pushes graphics beyond reality, and makes every action vibrate in your hands.</p><div class="hero-cta"><a class="btn btn-red" href="produit.html">Discover PS5</a><a class="btn btn-ghost" href="#tech">Explore the tech</a></div></div></section>
+<div class="marquee"><div class="marquee-track"><span>SSD <b>ULTRA</b></span><span>RAY TRACING <b>4K</b></span><span>HAPTIC <b>PS5</b></span><span>120 <b>FPS</b></span><span>3D <b>AUDIO</b></span><span>SSD <b>ULTRA</b></span><span>RAY TRACING <b>4K</b></span><span>HAPTIC <b>PS5</b></span><span>120 <b>FPS</b></span><span>3D <b>AUDIO</b></span></div></div>
+<section class="block" id="tech"><div class="wrap"><div class="section-head"><span class="eyebrow">Technology</span><h2>Built to disappear.<br>So only the game remains.</h2><p>Every component works toward a single goal: making you forget the machine.</p></div>
+<div class="features">
+<div class="feature"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="12" width="34" height="24" rx="3"/><path d="M39 19h5v10h-5"/><text x="22" y="28" font-size="11" text-anchor="middle">SSD</text></svg></div><h3>Ultra SSD</h3><p>Worlds that load before you even release the button. No more waiting screens.</p></div>
+<div class="feature"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 17h18c4 0 7 3 8 7l3 11c1 4-3 6-6 3l-7-6H17l-7 6c-3 3-7 1-6-3l3-11c1-4 4-7 8-7z"/><path d="M14 23v9M9.5 27.5h9"/><circle cx="33" cy="24" r="1.5"/><circle cx="37" cy="29" r="1.5"/></svg></div><h3>Haptic controller</h3><p>Feel the rain, the tension of a rope, the recoil of a weapon. Force feedback redefines touch.</p></div>
+<div class="feature"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 28v-9a10 10 0 0 1 20 0v9"/><path d="M14 24h-4a3 3 0 0 0-3 3v5a3 3 0 0 0 3 3h4z"/><path d="M34 24h4a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-4z"/><path d="M21 30v6M27 27v9M33 31v5"/></svg></div><h3>3D spatial audio</h3><p>Sound comes from above, behind, everywhere. A single headset surrounds you.</p></div>
+<div class="feature"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="25" rx="3"/><path d="M18 40h12M24 33v7"/><text x="24" y="25" font-size="13" text-anchor="middle">4K</text></svg></div><h3>4K ray tracing</h3><p>Reflections, shadows and light in real time. The line with reality fades.</p></div>
+<div class="feature"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 36a17 17 0 1 1 34 0"/><path d="M24 30l10-12"/><circle cx="24" cy="30" r="3"/><path d="M12 27l3 1M36 27l-3 1M24 13v4"/></svg></div><h3>120 FPS</h3><p>A fluidity that turns speed into precision. Every frame counts.</p></div>
+<div class="feature"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M39 19a17 17 0 1 0 2 12"/><path d="M39 8v11H28"/><path d="M16 24h16c3 0 5 2 6 5l1 5c1 3-2 4-4 2l-4-4H17l-4 4c-2 2-5 1-4-2l1-5c1-3 3-5 6-5z"/><path d="M17 27v5M14.5 29.5h5"/><circle cx="29" cy="28" r="1"/><circle cx="33" cy="31" r="1"/></svg></div><h3>Backward compatible</h3><p>Your library follows you, enhanced by the new PS5 chip.</p></div>
+</div></div></section>
+<section class="block" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap showcase"><div class="showcase-img imgslot"><img src="immersion.jpg" alt="" onload="this.classList.add('on')" onerror="this.remove()"><span class="ph">Drop <b>immersion.jpg</b> here<br>(lifestyle / in-game photo)</span></div><div><span class="eyebrow">Immersion</span><h2>Step inside the image.</h2><p>The PS5 doesn't just display a game: it places you inside it. Light, sound and touch merge to dissolve the screen.</p><div class="stat-row"><div class="stat"><b>0.4s</b><span>Load time</span></div><div class="stat"><b>8K</b><span>Max output</span></div><div class="stat"><b>1 TB</b><span>NVMe storage</span></div></div></div></div></section>
+<section class="block" id="games"><div class="wrap"><div class="section-head"><span class="eyebrow">The games</span><h2>Worlds built for PS5.</h2><p>Drop your own cover art — the titles and images are yours to change.</p></div><div class="games"><div class="game imgslot"><span class="tag">Exclusive</span><img src="game-1.jpg" alt="" onload="this.classList.add('on')" onerror="this.remove()"><span class="ph">game-1.jpg</span><span class="name">GTA VIt</span></div><div class="game imgslot"><span class="tag">Football</span><img src="game-2.jpg" alt="" onload="this.classList.add('on')" onerror="this.remove()"><span class="ph">game-2.jpg</span><span class="name">FC27</span></div><div class="game imgslot"><span class="tag">Adventure</span><img src="game-3.jpg" alt="" onload="this.classList.add('on')" onerror="this.remove()"><span class="ph">game-3.jpg</span><span class="name">Wolverine</span></div><div class="game imgslot"><span class="tag">Action</span><img src="game-4.jpg" alt="" onload="this.classList.add('on')" onerror="this.remove()"><span class="ph">game-4.jpg</span><span class="name">Call of duty</span></div></div></div></section>
+<section class="block" id="accessories" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap"><div class="section-head"><span class="eyebrow">Accessories</span><h2>Make it yours.</h2></div><div class="accessories"><div class="acc"><div class="acc-img imgslot"><img src="acc-1.jpg" alt="" onload="this.classList.add('on')" onerror="this.remove()"><span class="ph">acc-1.jpg</span></div><div class="acc-txt"><h3>Haptic Controller</h3><p>Adaptive triggers and precision feedback.</p></div></div><div class="acc"><div class="acc-img imgslot"><img src="acc-2.jpg" alt="" onload="this.classList.add('on')" onerror="this.remove()"><span class="ph">acc-2.jpg</span></div><div class="acc-txt"><h3>PS5 Headset</h3><p>Wireless 3D audio, all-day comfort.</p></div></div><div class="acc"><div class="acc-img imgslot"><img src="acc-3.jpg" alt="" onload="this.classList.add('on')" onerror="this.remove()"><span class="ph">acc-3.jpg</span></div><div class="acc-txt"><h3>Charging Dock</h3><p>Two controllers, always ready.</p></div></div></div></div></section>
+<section class="block buy" id="buy"><div class="wrap"><span class="badge-red">Black Friday — Exclusive Offer</span><h2>The PS5 is waiting for you.</h2><p>Standard edition, 1 TB, haptic controller included. Limited units for Black Friday.</p><a class="btn btn-red" href="waiting-room.html">See the offer</a></div></section>
+<footer><div class="wrap"><div class="foot-acc">
+<div class="facc"><button class="facc-h">Info <span class="pm">+</span></button><div class="facc-b"><a href="about.html">About us</a><span class="nolink">Careers</span></div></div>
+<div class="facc"><button class="facc-h">Products <span class="pm">+</span></button><div class="facc-b"><span class="nolink">Console</span><span class="nolink">Games</span><span class="nolink">Accessories</span></div></div>
+<div class="facc"><div class="facc-h static">Durability</div></div><div class="facc"><div class="facc-h static">Assistance</div></div>
+<div class="facc"><button class="facc-h">Resources <span class="pm">+</span></button><div class="facc-b"><a href="terms.html">Terms of Sale</a><a href="legal.html">Legal notice</a><a href="privacy.html">Privacy policy</a></div></div>
 </div>
-
-<!-- FEATURES -->
-<section class="block" id="tech">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Technology</span>
-      <h2>Built to disappear.<br>So only the game remains.</h2>
-      <p>Every component works toward a single goal: making you forget the machine.</p>
-    </div>
-    <div class="features">
-      <div class="feature"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="12" width="34" height="24" rx="3"/><path d="M39 19h5v10h-5"/><text x="22" y="28" font-size="11" text-anchor="middle">SSD</text></svg></div><h3>Ultra SSD</h3><p>Worlds that load before you even release the button. No more waiting screens.</p></div>
-      <div class="feature"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 17h18c4 0 7 3 8 7l3 11c1 4-3 6-6 3l-7-6H17l-7 6c-3 3-7 1-6-3l3-11c1-4 4-7 8-7z"/><path d="M14 23v9M9.5 27.5h9"/><circle cx="33" cy="24" r="1.5"/><circle cx="37" cy="29" r="1.5"/></svg></div><h3>Haptic controller</h3><p>Feel the rain, the tension of a rope, the recoil of a weapon. Force feedback redefines touch.</p></div>
-      <div class="feature"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 28v-9a10 10 0 0 1 20 0v9"/><path d="M14 24h-4a3 3 0 0 0-3 3v5a3 3 0 0 0 3 3h4z"/><path d="M34 24h4a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-4z"/><path d="M21 30v6M27 27v9M33 31v5"/></svg></div><h3>3D spatial audio</h3><p>Sound comes from above, behind, everywhere. A single headset surrounds you.</p></div>
-      <div class="feature"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="25" rx="3"/><path d="M18 40h12M24 33v7"/><text x="24" y="25" font-size="13" text-anchor="middle">4K</text></svg></div><h3>4K ray tracing</h3><p>Reflections, shadows and light in real time. The line with reality fades.</p></div>
-      <div class="feature"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 36a17 17 0 1 1 34 0"/><path d="M24 30l10-12"/><circle cx="24" cy="30" r="3"/><path d="M12 27l3 1M36 27l-3 1M24 13v4"/></svg></div><h3>120 FPS</h3><p>A fluidity that turns speed into precision. Every frame counts.</p></div>
-      <div class="feature"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M39 19a17 17 0 1 0 2 12"/><path d="M39 8v11H28"/><path d="M16 24h16c3 0 5 2 6 5l1 5c1 3-2 4-4 2l-4-4H17l-4 4c-2 2-5 1-4-2l1-5c1-3 3-5 6-5z"/><path d="M17 27v5M14.5 29.5h5"/><circle cx="29" cy="28" r="1"/><circle cx="33" cy="31" r="1"/></svg></div><h3>Backward compatible</h3><p>Your library follows you, enhanced by the new PS5 chip.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- IMMERSION -->
-<section class="block" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="wrap showcase">
-    <div class="showcase-img imgslot">
-      <img src="immersion.jpg" alt="" onload="this.classList.add('on')" onerror="this.remove()">
-      <span class="ph">Drop <b>immersion.jpg</b> here<br>(lifestyle / in-game photo)</span>
-    </div>
-    <div>
-      <span class="eyebrow">Immersion</span>
-      <h2>Step inside the image.</h2>
-      <p>The PS5 doesn't just display a game: it places you inside it. Light, sound and touch merge to dissolve the screen.</p>
-      <div class="stat-row">
-        <div class="stat"><b>0.4s</b><span>Load time</span></div>
-        <div class="stat"><b>8K</b><span>Max output</span></div>
-        <div class="stat"><b>1 TB</b><span>NVMe storage</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- GAMES -->
-<section class="block" id="games">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">The games</span>
-      <h2>Worlds built for PS5.</h2>
-      <p>Drop your own cover art — the titles and images are yours to change.</p>
-    </div>
-    <div class="games">
-      <div class="game imgslot"><span class="tag">Exclusive</span><img src="game-1.jpg" alt="" onload="this.classList.add('on')" onerror="this.remove()"><span class="ph">game-1.jpg</span><span class="name">GTA VIt</span></div>
-      <div class="game imgslot"><span class="tag">Football</span><img src="game-2.jpg" alt="" onload="this.classList.add('on')" onerror="this.remove()"><span class="ph">game-2.jpg</span><span class="name">FC27</span></div>
-      <div class="game imgslot"><span class="tag">Adventure</span><img src="game-3.jpg" alt="" onload="this.classList.add('on')" onerror="this.remove()"><span class="ph">game-3.jpg</span><span class="name">Wolverine</span></div>
-      <div class="game imgslot"><span class="tag">Action</span><img src="game-4.jpg" alt="" onload="this.classList.add('on')" onerror="this.remove()"><span class="ph">game-4.jpg</span><span class="name">Call of duty</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ACCESSORIES -->
-<section class="block" id="accessories" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Accessories</span>
-      <h2>Make it yours.</h2>
-    </div>
-    <div class="accessories">
-      <div class="acc"><div class="acc-img imgslot"><img src="acc-1.jpg" alt="" onload="this.classList.add('on')" onerror="this.remove()"><span class="ph">acc-1.jpg</span></div><div class="acc-txt"><h3>Haptic Controller</h3><p>Adaptive triggers and precision feedback.</p></div></div>
-      <div class="acc"><div class="acc-img imgslot"><img src="acc-2.jpg" alt="" onload="this.classList.add('on')" onerror="this.remove()"><span class="ph">acc-2.jpg</span></div><div class="acc-txt"><h3>PS5 Headset</h3><p>Wireless 3D audio, all-day comfort.</p></div></div>
-      <div class="acc"><div class="acc-img imgslot"><img src="acc-3.jpg" alt="" onload="this.classList.add('on')" onerror="this.remove()"><span class="ph">acc-3.jpg</span></div><div class="acc-txt"><h3>Charging Dock</h3><p>Two controllers, always ready.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- BUY (pas de prix sur la home) -->
-<section class="block buy" id="buy">
-  <div class="wrap">
-    <span class="badge-red">Black Friday — Exclusive Offer</span>
-    <h2>The PS5 is waiting for you.</h2>
-    <p>Standard edition, 1 TB, haptic controller included. Limited units for Black Friday.</p>
-    <a class="btn btn-red" href="produit.html">See the offer</a>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="foot-acc">
-      <div class="facc">
-        <button class="facc-h">Info <span class="pm">+</span></button>
-        <div class="facc-b"><a href="about.html">About us</a><span class="nolink">Careers</span></div>
-      </div>
-      <div class="facc">
-        <button class="facc-h">Products <span class="pm">+</span></button>
-        <div class="facc-b"><span class="nolink">Console</span><span class="nolink">Games</span><span class="nolink">Accessories</span></div>
-      </div>
-      <div class="facc"><div class="facc-h static">Durability</div></div>
-      <div class="facc"><div class="facc-h static">Assistance</div></div>
-      <div class="facc">
-        <button class="facc-h">Resources <span class="pm">+</span></button>
-        <div class="facc-b"><a href="terms.html">Terms of Sale</a><a href="legal.html">Legal notice</a><a href="privacy.html">Privacy policy</a></div>
-      </div>
-    </div>
-    <div class="foot-social">
-      <div class="fs-title">Follow us</div>
-      <div class="social-row">
-        <a class="soc" href="#" title="Facebook" aria-label="Facebook"><img src="social-1.png" alt="" onload="this.classList.add('on')" onerror="this.remove()"><span>F</span></a>
-        <a class="soc" href="#" title="X" aria-label="X"><img src="social-2.png" alt="" onload="this.classList.add('on')" onerror="this.remove()"><span>X</span></a>
-        <a class="soc" href="#" title="Instagram" aria-label="Instagram"><img src="social-3.png" alt="" onload="this.classList.add('on')" onerror="this.remove()"><span>I</span></a>
-        <a class="soc" href="#" title="YouTube" aria-label="YouTube"><img src="social-4.png" alt="" onload="this.classList.add('on')" onerror="this.remove()"><span>Y</span></a>
-      </div>
-    </div>
-    <div class="foot-brand">
-      <a class="logo" href="index.html"><img class="logo-img" src="logo.png" alt="PS5" onload="this.classList.add('on')" onerror="this.remove()"><span class="mark"></span><span class="logo-txt">PS5</span></a>
-      <p class="tagline">The console that fades away to leave only the game.</p>
-    </div>
-    <p class="disclaimer">PS5 and PS5 are a <strong>fictional</strong> brand and product, created as a design exercise. This site represents no real company and is not affiliated with any existing brand. All names, prices and offers are invented.</p>
-  </div>
-</footer>
-
+<div class="foot-social"><div class="fs-title">Follow us</div><div class="social-row"><a class="soc" href="#" title="Facebook" aria-label="Facebook"><img src="social-1.png" alt="" onload="this.classList.add('on')" onerror="this.remove()"><span>F</span></a><a class="soc" href="#" title="X" aria-label="X"><img src="social-2.png" alt="" onload="this.classList.add('on')" onerror="this.remove()"><span>X</span></a><a class="soc" href="#" title="Instagram" aria-label="Instagram"><img src="social-3.png" alt="" onload="this.classList.add('on')" onerror="this.remove()"><span>I</span></a><a class="soc" href="#" title="YouTube" aria-label="YouTube"><img src="social-4.png" alt="" onload="this.classList.add('on')" onerror="this.remove()"><span>Y</span></a></div></div>
+<div class="foot-brand"><a class="logo" href="index.html"><img class="logo-img" src="logo.png" alt="PS5" onload="this.classList.add('on')" onerror="this.remove()"><span class="mark"></span><span class="logo-txt">PS5</span></a><p class="tagline">The console that fades away to leave only the game.</p></div>
+<p class="disclaimer">PS5 and PS5 are a <strong>fictional</strong> brand and product, created as a design exercise. This site represents no real company and is not affiliated with any existing brand. All names, prices and offers are invented.</p>
+</div></footer>
 <script>
-  // vidéo de fond : montre le fallback tant qu'aucune vidéo ne charge
-  (function(){
-    const hero=document.getElementById('top'),v=document.getElementById('heroVid');
-    if(!v)return;
-    v.addEventListener('loadeddata',()=>{ if(v.videoWidth>0) hero.classList.add('has-video'); });
-    v.addEventListener('error',()=>hero.classList.remove('has-video'));
-  })();
-  // reveal
-  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.15});
-  document.querySelectorAll('.feature').forEach((el,i)=>{el.style.transitionDelay=(i%3*.07)+'s';io.observe(el)});
-  // footer accordéon
-  document.querySelectorAll('.facc-h:not(.static)').forEach(h=>h.addEventListener('click',()=>{
-    h.classList.toggle('open');const b=h.nextElementSibling;if(b)b.classList.toggle('open');
-  }));
-  // The product availability announcement is displayed above.
+(function(){const hero=document.getElementById('top'),v=document.getElementById('heroVid');if(!v)return;v.addEventListener('loadeddata',()=>{if(v.videoWidth>0)hero.classList.add('has-video')});v.addEventListener('error',()=>hero.classList.remove('has-video'))})();
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.15});
+document.querySelectorAll('.feature').forEach((el,i)=>{el.style.transitionDelay=(i%3*.07)+'s';io.observe(el)});
+document.querySelectorAll('.facc-h:not(.static)').forEach(h=>h.addEventListener('click',()=>{h.classList.toggle('open');const b=h.nextElementSibling;if(b)b.classList.toggle('open')}));
 </script>
 </body>
 </html>

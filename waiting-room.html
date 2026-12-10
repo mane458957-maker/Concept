@@ -47,9 +47,9 @@ snaptr('track','PAGE_VIEW');
 <script>
 (function(){
  var destination='produit.html';
- var steps=[{at:0,people:9,progress:8},{at:1500,people:7,progress:38},{at:3000,people:4,progress:70}];
+ var steps=[{at:0,people:9,progress:8},{at:2100,people:7,progress:38},{at:4200,people:4,progress:70}];
  var position=document.getElementById('position'),ahead=document.getElementById('ahead'),bar=document.getElementById('progress'),progressbar=document.getElementById('progressbar'),percent=document.getElementById('percent'),headline=document.getElementById('headline'),description=document.getElementById('description'),status=document.getElementById('status'),spinner=document.getElementById('spinner'),note=document.getElementById('note');
- var start=Date.now(),duration=5000;
+ var start=Date.now(),duration=7000;
  function render(){
   var elapsed=Date.now()-start,current=steps[0];
   for(var i=0;i<steps.length;i++){if(elapsed>=steps[i].at)current=steps[i]}
